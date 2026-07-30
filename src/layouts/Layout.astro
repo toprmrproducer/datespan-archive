@@ -1,0 +1,126 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+	canonicalPath?: string;
+}
+
+const { title, description, canonicalPath = '/' } = Astro.props;
+const siteUrl = 'https://toprmrproducer.github.io';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
+const canonical = new URL(
+	`${base}${canonicalPath.replace(/^\/+/, '')}`,
+	siteUrl,
+).toString();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+		<link rel="canonical" href={canonical} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+		<style>
+			html {
+				scroll-behavior: smooth;
+			}
+			/* Reserved AdSense slots stay invisible until a real <ins> is dropped in.
+			   No border, no label, no layout shift when empty. */
+			.ad-slot:empty {
+				min-height: 0 !important;
+			}
+		</style>
+	</head>
+	<body class="min-h-screen bg-[#ffffff] text-[#4a4234] antialiased">
+		<header class="border-b border-[#eae4d6] bg-[#ffffff]">
+			<nav class="mx-auto flex max-w-[820px] items-center justify-between px-6 py-6">
+				<a
+					href={base}
+					class="font-[Sora] text-xl font-extrabold tracking-tight text-[#221b10]"
+				>
+					Date<span class="text-[#c9982e]">Span</span>
+				</a>
+				<div class="flex items-center gap-6 text-[15px] font-medium text-[#8a7e68]">
+					<a href={`${base}faq`} class="transition hover:text-[#c9982e]">FAQ</a>
+					<a href={`${base}about`} class="transition hover:text-[#c9982e]">About</a>
+				</div>
+			</nav>
+		</header>
+
+		<!-- Top leaderboard ad slot (reserved, invisible until filled) -->
+		<div
+			class="ad-slot ad-leaderboard mx-auto mt-6 flex w-full items-center justify-center px-6"
+			data-ad-slot="leaderboard"
+			style="max-width:970px;min-height:0"
+		>
+			<!-- AdSense: paste responsive <ins class="adsbygoogle"> here -->
+		</div>
+
+		<!-- Content row: [left skyscraper] [820px main] [right skyscraper] -->
+		<div class="relative mx-auto flex w-full max-w-[1320px] items-start justify-center gap-8 px-6">
+			<!-- Left skyscraper ad slot (>=1280px only) -->
+			<aside
+				class="ad-slot ad-skyscraper sticky top-[120px] hidden w-[160px] shrink-0 xl:block"
+				data-ad-slot="skyscraper-left"
+				style="min-height:0"
+			>
+				<!-- AdSense: paste responsive <ins class="adsbygoogle"> here -->
+			</aside>
+
+			<main class="mx-auto w-full max-w-[820px] px-0 pt-24 pb-28">
+				<slot />
+			</main>
+
+			<!-- Right skyscraper ad slot (>=1280px only) -->
+			<aside
+				class="ad-slot ad-skyscraper sticky top-[120px] hidden w-[160px] shrink-0 xl:block"
+				data-ad-slot="skyscraper-right"
+				style="min-height:0"
+			>
+				<!-- AdSense: paste responsive <ins class="adsbygoogle"> here -->
+			</aside>
+		</div>
+
+		<!-- Bottom in-article ad slot (reserved, invisible until filled) -->
+		<div
+			class="ad-slot ad-in-article mx-auto flex w-full items-center justify-center px-6 pb-10"
+			data-ad-slot="in-article"
+			style="max-width:728px;min-height:0"
+		>
+			<!-- AdSense: paste responsive <ins class="adsbygoogle"> here -->
+		</div>
+
+		<footer class="mt-8 border-t border-[#eae4d6] bg-[#faf8f3]">
+			<div class="mx-auto max-w-[820px] px-6 py-12 text-[15px] text-[#4a4234]">
+				<div class="flex flex-wrap gap-6">
+					<a href={`${base}about`} class="transition hover:text-[#c9982e]">About</a>
+					<a href={`${base}privacy`} class="transition hover:text-[#c9982e]">Privacy Policy</a>
+					<a href={`${base}faq`} class="transition hover:text-[#c9982e]">FAQ</a>
+				</div>
+				<p class="mt-6 text-[#8a7e68]">
+					Everything runs locally in your browser. Nothing you enter is ever
+					sent to a server.
+				</p>
+				<p class="mt-4 text-[#8a7e68]">&copy; {new Date().getFullYear()} DateSpan</p>
+			</div>
+		</footer>
+	</body>
+</html>

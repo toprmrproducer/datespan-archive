@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
+---
+
+<Layout
+	title="FAQ — DateSpan"
+	description="Frequently asked questions about DateSpan's date calculator: how business days are counted, how months are approximated, how the countdown and age modes work, and more."
+	canonicalPath="/faq"
+>
+	<h1 class="text-3xl font-extrabold text-[#221b10] sm:text-4xl">Frequently Asked Questions</h1>
+	<div class="mt-8 space-y-8">
+		<div>
+			<h2 class="text-xl font-bold text-[#221b10]">
+				How are business days counted?
+			</h2>
+			<p class="mt-2 text-[17px] text-[#4a4234]">
+				DateSpan counts every weekday (Monday through Friday) strictly
+				between your start and end date, excluding weekends. It does not
+				account for public holidays, since those vary by country and
+				region.
+			</p>
+		</div>
+		<div>
+			<h2 class="text-xl font-bold text-[#221b10]">
+				How is the "months" figure calculated?
+			</h2>
+			<p class="mt-2 text-[17px] text-[#4a4234]">
+				Months are calculated using full calendar month arithmetic: the
+				difference in year and month is taken, then reduced by one if the
+				end date's day-of-month falls before the start date's
+				day-of-month. This gives a whole-number approximation of elapsed
+				months, similar to how age is usually described ("2 years and 3
+				months").
+			</p>
+		</div>
+		<div>
+			<h2 class="text-xl font-bold text-[#221b10]">
+				How do the Countdown and Age modes work?
+			</h2>
+			<p class="mt-2 text-[17px] text-[#4a4234]">
+				Countdown mode shows a live timer to any future date and time,
+				ticking down in days, hours, minutes and seconds, plus the number
+				of business days remaining. Age / since mode shows the exact time
+				elapsed since a past date broken into years, months and days,
+				along with the total days, weeks and business days, and the days
+				until the next anniversary.
+			</p>
+		</div>
+		<div>
+			<h2 class="text-xl font-bold text-[#221b10]">
+				Does DateSpan handle time zones or daylight saving time?
+			</h2>
+			<p class="mt-2 text-[17px] text-[#4a4234]">
+				Day-count calculations are parsed at UTC midnight, so results are
+				never affected by your local time zone or daylight saving shifts.
+				The live countdown uses your local wall clock so the timer matches
+				the time shown on your device.
+			</p>
+		</div>
+		<div>
+			<h2 class="text-xl font-bold text-[#221b10]">
+				Is my data uploaded anywhere?
+			</h2>
+			<p class="mt-2 text-[17px] text-[#4a4234]">
+				No. Every calculation happens instantly in your browser using
+				plain JavaScript. Nothing is ever sent to a server. See the
+				<a href={`${base}privacy`} class="text-[#c9982e] hover:text-[#b8860b]">Privacy Policy</a>
+				for details.
+			</p>
+		</div>
+		<div>
+			<h2 class="text-xl font-bold text-[#221b10]">Is DateSpan free?</h2>
+			<p class="mt-2 text-[17px] text-[#4a4234]">
+				Yes, completely free, with no sign-up and no usage limits. The site
+				is supported by on-page advertising.
+			</p>
+		</div>
+	</div>
+</Layout>
